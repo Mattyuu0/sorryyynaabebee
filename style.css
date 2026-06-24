@@ -1,0 +1,155 @@
+/* Base page styling */
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #121212;
+    color: #eaeaea;
+    font-family: "Apple Garamond", "Garamond", "Baskerville", "Times New Roman", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Container for the letter */
+.letter-container {
+    max-width: 600px;
+    background: rgba(30, 30, 30, 0.6);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255, 182, 193, 0.1);
+    position: relative;
+    z-index: 10;
+    line-height: 1.8;
+    font-size: 1.4rem; 
+    text-align: justify;
+}
+
+.letter-container p {
+    margin-bottom: 20px;
+}
+
+/* Blinking Typewriter Cursor */
+#letter-content::after {
+    content: '|';
+    display: inline-block;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+}
+
+#letter-content.finished::after {
+    display: none; 
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Floating hearts container */
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    15% { opacity: 0.8; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+/* Modal styling */
+#question-modal {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 1s ease;
+}
+
+#question-modal.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: rgba(30, 30, 30, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 182, 193, 0.3);
+    border: 1px solid #ffb6c1;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #ffb6c1;
+    font-size: 1.8rem;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-around;
+}
+
+button {
+    background-color: transparent;
+    color: #ffb6c1;
+    border: 2px solid #ffb6c1;
+    padding: 10px 40px;
+    font-size: 1.3rem;
+    font-family: inherit;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #ffb6c1;
+    color: #121212;
+    transform: scale(1.05);
+}
+
+.bouquet {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.response-text {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #eaeaea;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
